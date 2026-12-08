@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>家教课后周报生成器</title>
+<style>
+:root{color-scheme:light;--paper:#f5f2e9;--card:#fffdf7;--ink:#18261f;--muted:#536258;--rule:#d8ded3;--accent:#28523e}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang SC","Microsoft YaHei",sans-serif}
+main{width:min(920px,calc(100% - 32px));margin:48px auto}
+header{border-bottom:2px solid var(--ink);padding-bottom:24px}
+h1{font-size:clamp(30px,6vw,54px);letter-spacing:-.06em;line-height:1.12;margin:0}
+h2{font-size:20px;margin:0 0 12px}p{margin:10px 0 0;color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between;margin:23px 0}
+label{display:grid;gap:5px;font-size:14px;font-weight:650}
+select,button{min-height:44px;padding:8px 14px;border-radius:7px;font:inherit}
+select{background:var(--card);color:var(--ink);border:1px solid var(--rule)}
+button{background:var(--accent);color:white;border:1px solid var(--accent);cursor:pointer}
+:focus-visible{outline:3px solid #7c5619;outline-offset:3px}
+dl{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0;margin:12px 0 18px}
+dl div,section{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:16px}
+dt{font-size:14px;color:var(--muted)}dd{font-size:30px;font-weight:700;margin:0}
+.entries{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+ul{padding-left:19px;margin:0}li+li{margin-top:10px}small{display:block;color:var(--muted)}
+footer{margin-top:20px;color:var(--muted);font-size:14px}
+footer a{color:var(--accent)}
+@media(max-width:610px){main{margin:28px auto}.entries{grid-template-columns:1fr}dl div{padding:10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>家教课后周报生成器</h1>
+<p>按学生和自然周查看专题掌握情况，并下载可编辑的 Markdown 周报。</p>
+</header>
+<div class="controls">
+<label>示例学生
+<select id="student"><option value="S01">S01 · 数学与物理</option><option value="S02">S02 · 物理</option></select>
+</label>
+<button type="button" id="download">下载 Markdown</button>
+</div>
+<div aria-live="polite">
+<p id="period"></p>
+<dl>
+<div><dt>专题记录</dt><dd id="total"></dd></div>
+<div><dt>已掌握</dt><dd id="mastered"></dd></div>
+<div><dt>需巩固</dt><dd id="review"></dd></div>
+</dl>
+<div class="entries">
+<section><h2>需巩固</h2><ul id="review-list"></ul></section>
+<section><h2>已掌握</h2><ul id="mastered-list"></ul></section>
+</div>
+</div>
+<footer>演示使用虚构数据，周报由 Python 与 SQLite 生成。 <a href="https://github.com/152487/tutor-weekly-report">项目源码</a> · <a href="https://github.com/152487/tutor-weekly-report/blob/main/docs/technical-article.md">技术文章</a></footer>
+</main>
+<script id="reports" type="application/json">{"S01": {"student": "S01", "start": "2026-12-07", "end": "2026-12-13", "total": 4, "mastered": 2, "review": 2, "entries": [{"date": "2026-12-07", "subject": "数学", "topic": "三角函数诱导公式", "status": "已掌握", "next_step": "做一道含负角的综合题"}, {"date": "2026-12-08", "subject": "物理", "topic": "斜面受力分析", "status": "需巩固", "next_step": "画受力图并标明摩擦力方向"}, {"date": "2026-12-09", "subject": "数学", "topic": "正弦型函数图像变换", "status": "需巩固", "next_step": "用五点法核对平移后的关键点"}, {"date": "2026-12-10", "subject": "物理", "topic": "超重与失重", "status": "已掌握", "next_step": "练习按加速度方向判断视重"}], "markdown": "# 家教课后周报 · S01\n\n2026-12-07 至 2026-12-13\n\n专题记录 4 条，已掌握 2 条，需巩固 2 条。\n\n## 已掌握\n\n- 2026-12-07 · 数学 · 三角函数诱导公式。下一步：做一道含负角的综合题\n- 2026-12-10 · 物理 · 超重与失重。下一步：练习按加速度方向判断视重\n\n## 需巩固\n\n- 2026-12-08 · 物理 · 斜面受力分析。下一步：画受力图并标明摩擦力方向\n- 2026-12-09 · 数学 · 正弦型函数图像变换。下一步：用五点法核对平移后的关键点\n"}, "S02": {"student": "S02", "start": "2026-12-07", "end": "2026-12-13", "total": 1, "mastered": 0, "review": 1, "entries": [{"date": "2026-12-08", "subject": "物理", "topic": "牛顿第二定律", "status": "需巩固", "next_step": "先确定研究对象再列方程"}], "markdown": "# 家教课后周报 · S02\n\n2026-12-07 至 2026-12-13\n\n专题记录 1 条，已掌握 0 条，需巩固 1 条。\n\n## 已掌握\n\n本周暂无此类记录。\n\n## 需巩固\n\n- 2026-12-08 · 物理 · 牛顿第二定律。下一步：先确定研究对象再列方程\n"}}</script>
+<script>
+const reports = JSON.parse(document.getElementById("reports").textContent);
+const student = document.getElementById("student");
+function fillList(id, entries, status) {
+  const list = document.getElementById(id);
+  const items = entries.filter(entry => entry.status === status);
+  list.replaceChildren();
+  if (!items.length) {
+    const row = document.createElement("li");
+    row.textContent = "本周暂无此类记录。";
+    list.append(row);
+    return;
+  }
+  for (const entry of items) {
+    const row = document.createElement("li");
+    const details = document.createElement("small");
+    row.textContent = entry.subject + " · " + entry.topic;
+    details.textContent = entry.date + " · 下一步：" + entry.next_step;
+    row.append(details);
+    list.append(row);
+  }
+}
+function render() {
+  const report = reports[student.value];
+  document.getElementById("period").textContent = report.start + " 至 " + report.end;
+  for (const key of ["total", "mastered", "review"]) {
+    document.getElementById(key).textContent = report[key];
+  }
+  fillList("review-list", report.entries, "需巩固");
+  fillList("mastered-list", report.entries, "已掌握");
+}
+student.addEventListener("change", render);
+document.getElementById("download").addEventListener("click", () => {
+  const report = reports[student.value];
+  const url = URL.createObjectURL(new Blob([report.markdown], {type: "text/markdown;charset=utf-8"}));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = report.student + "-" + report.start + ".md";
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+render();
+</script>
+</body>
+</html>
